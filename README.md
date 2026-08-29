@@ -1,18 +1,56 @@
-# React + Vite
+# Built Young Daily News Check-in
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This project is a Vite + React app for the Built Young Daily News Check-in public student page and a protected admin dashboard.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Environment setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a `.env` file in the project root with your Supabase values:
 
-## Expanding the Oxlint configuration
+```bash
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Admin access
 
-# builtyoung_moneylab_dailynews_checkin
+1. Open your Supabase project.
+2. Go to Authentication > Users.
+3. Add a new Email/Password admin user.
+4. Sign in at `/admin`.
+
+## Dashboard URLs
+
+- Student page: `/`
+- Admin login: `/admin`
+- Admin dashboard: `/admin/dashboard`
+
+## Supabase table and RLS
+
+The student submission table should be named `daily_checkins` with these expected fields:
+
+- `id`
+- `student_name`
+- `completed`
+- `news_highlight`
+- `checkin_date`
+- `created_at`
+
+The SQL file in `supabase/admin-policies.sql` includes the recommended RLS setup:
+
+- anonymous/public users can `INSERT`
+- authenticated users can `SELECT`
+- no public `SELECT` policy is created
+- RLS remains enabled
+
+## Notes
+
+- Students do not need an account to submit their check-in.
+- Only the admin dashboard requires authentication.
+- The public page should insert responses into `daily_checkins` and the admin dashboard should read them through the authenticated Supabase session.
